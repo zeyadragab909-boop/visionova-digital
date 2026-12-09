@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#050706" />
+    <meta name="color-scheme" content="dark" />
+    <script>
+      // Restore the saved language before first paint so Arabic visitors never see a flash of LTR layout.
+      (function () { try { if (localStorage.getItem('visionova:lang') === 'ar') { var r = document.documentElement; r.lang = 'ar'; r.dir = 'rtl'; } } catch (e) {} })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <!--seo:start-->
+    <title>Visionova Digital | Digital Marketing &amp; Creative Solutions Agency</title>
+    <meta name="description" content="Visionova Digital is a digital marketing and creative solutions agency. Social media, SEO, web development, ads, AI video, video editing and graphic design from one integrated team." />
+    <!--seo:end-->
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="font-family:system-ui,sans-serif;color:#fff;background:#050706;padding:2rem;margin:0">
+        Visionova Digital needs JavaScript to display this website. Please enable JavaScript and reload the page.
+        <br />يحتاج موقع فيجنوفا ديجيتال إلى تفعيل JavaScript لعرض المحتوى.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

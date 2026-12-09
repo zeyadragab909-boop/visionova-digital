@@ -1,0 +1,101 @@
+/* ==========================================================================
+   Phase 5: polish, accessibility, motion and performance refinements
+   ========================================================================== */
+
+/* Text-bearing gradients use the darker, AA-contrast variant (white text >= 4.5:1) */
+.btn--primary, .chip.is-on, .rq__aside li b, .stepper__item.is-current .stepper__dot { background: var(--grad-btn); }
+.btn--primary:hover { box-shadow: var(--glow-md); }
+main:focus { outline: none; }
+.ab-phil__item h3 { opacity: var(--o, 1); }
+
+/* Navigation + button micro-interactions */
+.nav__link { transition: color var(--t-fast), transform var(--t-base) var(--ease); }
+.nav__link:hover { transform: translateY(-1px); }
+.btn { will-change: transform; }
+.btn--outline:active, .btn--ghost:active { transform: scale(0.97); }
+.btn--ghost .btn__icon { transition: transform var(--t-base) var(--ease); }
+.footer__list a, .footer__bottom a { transition: color var(--t-fast), transform var(--t-base) var(--ease); display: inline-block; }
+.footer__list a:hover { transform: translateX(3px); }
+[dir='rtl'] .footer__list a:hover { transform: translateX(-3px); }
+.footer__social a { transition: color var(--t-fast), border-color var(--t-fast), background var(--t-fast), transform var(--t-base) var(--ease); }
+.footer__social a:hover { transform: translateY(-3px); }
+.lang-switch:active, .burger:active { transform: scale(0.96); }
+.drawer__link { transition: color var(--t-fast), padding var(--t-base) var(--ease); }
+.drawer__link:hover { padding-inline-start: var(--space-3); color: var(--white); }
+.page-loader__ring { animation-duration: 0.7s; }
+
+/* Subtle ambient background motion (transform-only, GPU friendly) */
+.glow-bg::before { animation: drift-a 28s ease-in-out infinite alternate; will-change: transform; }
+.glow-bg::after { animation: drift-b 34s ease-in-out infinite alternate; will-change: transform; }
+@keyframes drift-a { to { transform: translate3d(9%, 7%, 0) scale(1.1); } }
+@keyframes drift-b { to { transform: translate3d(-8%, -6%, 0) scale(1.08); } }
+
+/* Performance: no backdrop blur on the many small mockup tiles, no rotating rings in list/gallery scenes */
+.tl { background: rgba(11, 15, 14, 0.94); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.sr__visual .sv__ring, .wk-card__visual .sv__ring { animation: none; }
+.fit__stage { contain: layout paint; }
+.cover, .work__stage, .sr__row { content-visibility: auto; }
+.sr__row { contain-intrinsic-size: auto 640px; }
+
+/* Touch targets: 44px minimum on touch devices */
+@media (pointer: coarse) {
+  .btn--sm, .lang-switch, .burger, .chip, .faq__q, .choice__opt, .inc-tabs__tab { min-height: 44px; }
+  .footer__list a { padding-block: 0.4rem; }
+  .footer__social a { width: 44px; height: 44px; }
+  .footer__bottom a { padding-block: 0.5rem; }
+  .post__toc a, .legal__toc a { padding-block: 0.4rem; }
+}
+
+/* Large screens: let the layout breathe instead of stretching */
+@media (min-width: 1700px) { :root { --container: 1360px; } html { font-size: 112.5%; } }
+@media (max-width: 380px) { :root { --gutter: 1rem; } .btn--lg { padding: 0.95rem 1.5rem; } .sh h1, .hero h1, .ab-hero h1, .ct-hero h1 { overflow-wrap: anywhere; } }
+
+/* Print: plain, readable pages */
+@media print { .site-header, .site-footer, .to-top, .glow-bg, .particles, .marquee { display: none !important; } body { background: #fff; color: #000; } }
+
+/* Design-system type specimens (not headings) */
+.ds-h1, .ds-h2, .ds-h3, .ds-h4 { font-family: var(--font-display); font-weight: 600; color: var(--white); }
+.ds-h1 { font-size: var(--fs-h1); line-height: var(--lh-tight); letter-spacing: -0.035em; font-weight: 700; }
+.ds-h2 { font-size: var(--fs-h2); line-height: var(--lh-tight); letter-spacing: -0.03em; }
+.ds-h3 { font-size: var(--fs-h3); line-height: var(--lh-snug); }
+.ds-h4 { font-size: var(--fs-h4); line-height: var(--lh-snug); }
+
+/* Compositor-driven idle float (replaces per-frame JS loops) */
+.idle { animation: idle var(--dur, 6s) ease-in-out infinite; will-change: transform; }
+@keyframes idle { 50% { transform: translateY(calc(var(--amp, 8px) * -1)); } }
+
+/* Skip rendering work for below-the-fold home sections until they approach the viewport */
+.intro, .svc, .why, .process-section, .work, .cta-section, .site-footer { content-visibility: auto; contain-intrinsic-size: auto 760px; }
+
+/* ==========================================================================
+   Visionova Digital brand: text and icons on bright teal fills use dark ink (AA contrast),
+   matching the style guide's gradient buttons with dark arrows.
+   ========================================================================== */
+.btn--primary, .chip.is-on, .stepper__item.is-current .stepper__dot, .rq__aside li b,
+.inc-check__tick, .sv-ico--lg, .svc__panel-icon, .svc__row.is-active .svc__icon, .svc__row:hover .svc__icon,
+.why__item:hover .why__icon, .process.is-in .process__node, .pv__node, .orbit__icon, .ab-vm__icon,
+.ab-future .is-next .ab-future__icon, .is-next .ab-future__icon, .to-top, .result__icon, .mans__radar,
+.inc-grid li:hover .sv-ico, .bn-band li:hover .sv-ico, .bn-rows__item:hover .sv-ico, .ab-exp__link:hover,
+.acard__link:hover .acard__go, .ab-future__tag, .mk-video__play { color: var(--on-brand); }
+.btn--primary { background: var(--grad-btn); box-shadow: 0 0 28px rgba(0, 230, 184, 0.28); }
+.btn--primary:hover { box-shadow: 0 0 44px rgba(0, 230, 184, 0.42); }
+.btn--primary::before { background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%); }
+.btn--outline { border-color: var(--brand); color: var(--white); background: transparent; }  /* outlined teal pill from the style guide */
+.btn--outline:hover { background: rgba(0, 230, 184, 0.1); border-color: var(--brand-accent); }
+.chip.is-on, .stepper__item.is-current .stepper__dot, .rq__aside li b { background: var(--grad-btn); }
+.ab-future__tag { background: var(--brand-accent); }
+.stepper__item.is-done .stepper__dot { background: var(--brand-deep); color: var(--white); }
+.is-next .ab-future__icon svg, .ab-exp__link:hover svg:first-child, .why__item:hover .why__icon svg { color: var(--on-brand); }
+.ab-exp__link:hover svg:first-child { color: var(--on-brand); }
+.inc-tabs__tab.is-active, .inc-tabs__tab:hover { color: var(--white); }
+.choice__opt.is-on { background: rgba(0, 230, 184, 0.18); border-color: var(--brand-accent); color: var(--white); }
+.demo-tag, .ph { }
+
+/* Gradient panels (CTA, consultation): deep teal fading to black so white text keeps AA contrast */
+.cta { background: radial-gradient(ellipse 80% 120% at 50% 0%, #00a383 0%, var(--brand-deep) 38%, #04251f 80%, var(--bg-2) 100%); border-color: rgba(127, 255, 212, 0.4); }
+.cta--sv { background: radial-gradient(ellipse 80% 120% at 50% 0%, color-mix(in srgb, var(--sv-accent) 55%, #006b5a) 0%, var(--brand-deep) 40%, #04251f 82%, var(--bg-2) 100%); }
+.btn--light { background: var(--white); color: #04251f; }
+
+/* Hero 3D stack: dark top plane so the logo reads clearly */
+.hv__plane--2 { background: radial-gradient(circle at 30% 20%, #10201c, #050706 70%); border-color: var(--brand-accent); box-shadow: 0 0 70px rgba(0, 230, 184, 0.35); }
+.hv__plane-logo { width: 74%; height: 74%; }

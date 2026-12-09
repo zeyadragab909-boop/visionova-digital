@@ -1,0 +1,57 @@
+/* Illustrative mockups used by the featured-work previews */
+.mk-browser s, .mk-phone s { display: block; height: 7px; border-radius: 4px; background: rgba(255, 255, 255, 0.28); }
+.mk-browser s.sm, .mk-phone s.sm { height: 5px; background: rgba(255, 255, 255, 0.14); }
+.w18{width:18%}.w22{width:22%}.w24{width:24%}.w30{width:30%}.w35{width:35%}.w40{width:40%}.w46{width:46%}.w50{width:50%}.w60{width:60%}.w70{width:70%}
+
+/* Browser */
+.mk-browser { width: 100%; max-width: 560px; border-radius: 16px; overflow: hidden; background: #080b0a; border: 1px solid var(--line-strong); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8); }
+.mk-browser__bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #0f1413; border-block-end: 1px solid var(--line); }
+.mk-browser__bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); }
+.mk-browser__url { flex: 1; height: 16px; margin-inline-start: 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.07); }
+.mk-browser__body { padding: 16px; display: grid; gap: 16px; direction: ltr; }
+.mk-browser__nav { display: flex; align-items: center; gap: 14px; }
+.mk-browser__nav b { width: 22px; height: 22px; border-radius: 7px; background: var(--grad-brand); }
+.mk-browser__nav span { width: 34px; height: 6px; border-radius: 4px; background: rgba(255, 255, 255, 0.18); }
+.mk-browser__nav em { margin-inline-start: auto; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: rgba(0, 184, 148, 0.3); color: var(--brand-light); }
+.mk-browser__hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px; align-items: center; padding: 20px; border-radius: 14px; background: linear-gradient(135deg, rgba(0, 184, 148, 0.4), rgba(0, 230, 184, 0.12)); }
+.mk-browser__copy { display: grid; gap: 9px; }
+.mk-browser__copy s { height: 11px; background: rgba(255, 255, 255, 0.85); }
+.mk-browser__copy s.sm { height: 6px; background: rgba(255, 255, 255, 0.35); }
+.mk-browser__copy u { width: 84px; height: 24px; border-radius: 99px; background: var(--white); margin-block-start: 6px; }
+.mk-browser__product { aspect-ratio: 1; display: grid; place-items: center; }
+.mk-browser__product span { width: 70%; aspect-ratio: 1; border-radius: 28% 72% 60% 40% / 50% 40% 60% 50%; background: linear-gradient(145deg, #7fffd4, #00b894); box-shadow: 0 20px 40px -10px rgba(0, 184, 148, 0.7); }
+.mk-browser__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.mk-browser__card { display: grid; gap: 6px; padding: 8px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); }
+.mk-browser__card span { aspect-ratio: 1; border-radius: 8px; }
+.c0 span { background: linear-gradient(145deg, #00b894, #1a9979); } .c1 span { background: linear-gradient(145deg, #00e6b8, #2aa88c); }
+.c2 span { background: linear-gradient(145deg, #7fffd4, #3fd0b0); } .c3 span { background: linear-gradient(145deg, #3bd6ad, #145744); }
+
+/* Phones */
+.mk-phones { position: relative; width: 150px; height: 260px; direction: ltr; }
+.mk-phone { position: absolute; inset: 0; padding: 14px 10px; border-radius: 26px; background: #080b0a; border: 1.5px solid var(--line-strong); box-shadow: 0 30px 60px -25px rgba(0, 0, 0, 0.9); display: grid; gap: 10px; align-content: start; }
+.mk-phone--back { inset: 14px auto auto 56px; width: 130px; height: 230px; transform: rotate(8deg); opacity: 0.75; background: #141a18; }
+.mk-phone__story { display: flex; align-items: center; gap: 8px; margin-block-start: 8px; }
+.mk-phone__story span { width: 22px; height: 22px; border-radius: 50%; background: var(--grad-brand); flex: none; }
+.mk-phone__poster { height: 120px; border-radius: 14px; background: linear-gradient(160deg, #00b894, #7fffd4); }
+.mk-phone__notch { width: 44px; height: 8px; border-radius: 6px; background: #161b1a; margin-inline: auto; }
+.mk-phone__head { display: flex; gap: 8px; align-items: center; }
+.mk-phone__head div { flex: 1; display: grid; gap: 4px; }
+.mk-phone__avatar { width: 26px; height: 26px; border-radius: 50%; background: var(--grad-brand); flex: none; }
+.mk-phone__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.mk-phone__grid span { aspect-ratio: 1; border-radius: 6px; }
+.t-a { background: linear-gradient(145deg, #00b894, #1a9979); } .t-b { background: linear-gradient(145deg, #7fffd4, #00b894); } .t-c { background: #161b1a; }
+.t-d { background: linear-gradient(145deg, #00e6b8, #1fb08d); } .t-e { background: #1f2623; } .t-f { background: linear-gradient(145deg, #c3fff3, #00e6b8); }
+.mk-phone__actions { display: flex; gap: 10px; color: var(--brand-light); }
+.mk-phones { margin-inline: auto; }
+
+/* Video editor */
+.mk-video { width: 100%; max-width: 360px; display: grid; gap: 10px; direction: ltr; }
+.mk-video__screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; border: 1px solid var(--line-strong); background: linear-gradient(160deg, #10503e, #080b0a 70%); display: grid; place-items: center; }
+.mk-video__orb { position: absolute; width: 46%; aspect-ratio: 1; inset-inline-end: 12%; inset-block-start: 14%; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #c3fff3, #00e6b8 45%, #00b894 80%); }
+.mk-video__ring { position: absolute; width: 74%; height: 18%; inset-inline-end: -2%; inset-block-start: 40%; border-radius: 50%; border: 2px solid rgba(127, 255, 212, 0.6); transform: rotate(-18deg); }
+.mk-video__play { position: relative; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.35); color: var(--white); }
+.mk-video__timeline { position: relative; display: grid; gap: 6px; padding: 8px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); }
+.mk-video__track { display: flex; gap: 4px; }
+.mk-video__track b { height: 14px; border-radius: 4px; }
+.mk-video__track .c1 { background: #00b894; } .mk-video__track .c2 { background: #00e6b8; } .mk-video__track .c3 { background: #7fffd4; }
+.mk-video__head { position: absolute; inset-block: 2px; inset-inline-start: 42%; width: 2px; background: var(--white); border-radius: 2px; }
